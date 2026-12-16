@@ -61,23 +61,30 @@ def wallcheck(x,y):
         yinc = -3
 
     if y <= BOTTOMWALL:
-        yinc = 3
+        turtle.color("orange")
+        turtle.write("Game over")
+        time.sleep(3)
+        quit()
 
     if x >= RIGHTWALL and y >= TOPWALL:
         xinc = -3
         yinc = -3
 
     if x >= RIGHTWALL and y <= BOTTOMWALL:
-        xinc = -3
-        yinc = 3
+        turtle.color("orange")
+        turtle.write("Game over")
+        time.sleep(3)
+        quit()
 
     if x <= LEFTWALL and y >= TOPWALL:
         xinc = 3
         yinc = -3
 
     if x <= LEFTWALL and y <= BOTTOMWALL:
-        xinc = 3
-        yinc = 3
+        turtle.color("orange")
+        turtle.write("Game over")
+        time.sleep(3)
+        quit()
 
 #The ball starts moving
 
