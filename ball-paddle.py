@@ -42,10 +42,10 @@ def right():
     paddle.setx(x+20)
     print(x,y)
 
-def paddlecheck():
-    xball,yball = ball.pos
-    xpad,ypad = paddle.pos
-
+def paddlecheck(xball,yball, xpad, ypad):
+    global xinc, yinc
+    if xpad - 60 < xball < xpad + 60 and ypad - 10 < yball < ypad + 10:
+        yinc = 3
 
 
 #The ball changes direction when touching wall
@@ -79,18 +79,20 @@ def wallcheck(x,y):
         xinc = 3
         yinc = 3
 
-
 #The ball starts moving
 
 def ballstart():
     while True:
         (x,y) = ball.pos()
+        (xpad,ypad) = paddle.pos()
         wallcheck(x,y)
+        paddlecheck(x,y,xpad,ypad)
         ball.goto(x+xinc,y+yinc)
         screen.update()
 
-
+screen.onkeypress(right,"Right")
+screen.onkeypress(left,"Left")
+screen.onkeypress(ballstart,"space")
 screen.listen()
-screen.onkeypress(right(),"Right")
-screen.onkeypress(left(),"Left")
-screen.onkeypress(ballstart(),"Space")
+
+turtle.done()
