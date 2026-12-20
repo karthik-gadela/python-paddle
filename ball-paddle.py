@@ -9,6 +9,24 @@ RIGHTWALL = 300
 TOPWALL = 300
 BOTTOMWALL = -300
 
+def displaybricks():
+    x = -300
+    y = 300
+    bricks = []
+    for j in range (4):
+        for i in range(7):
+            brick = turtle.Turtle()
+            brick.shape("square")
+            brick.color("blue")
+            brick.shapesize(stretch_wid=1, stretch_len=4)
+            brick.teleport(x,y)
+            x = x + 100
+            bricks.append(brick)
+        x=-300
+        y=y-40
+
+
+
 
 
 ball = turtle.Turtle()
@@ -22,7 +40,7 @@ paddle.shape("square")
 paddle.color("white")
 paddle.shapesize(stretch_wid=1,stretch_len=6)
 paddle.teleport(0,-250)
-
+displaybricks()
 screen = turtle.Screen()
 screen.bgcolor("black")
 
@@ -96,6 +114,10 @@ def ballstart():
         paddlecheck(x,y,xpad,ypad)
         ball.goto(x+xinc,y+yinc)
         screen.update()
+
+
+
+
 
 screen.onkeypress(right,"Right")
 screen.onkeypress(left,"Left")
