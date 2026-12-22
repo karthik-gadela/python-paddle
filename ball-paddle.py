@@ -9,6 +9,11 @@ RIGHTWALL = 300
 TOPWALL = 300
 BOTTOMWALL = -300
 
+brickright= -260
+brickleft= -340
+bricktop= 310
+brickbottom= 290
+
 def displaybricks():
     x = -300
     y = 300
@@ -106,6 +111,14 @@ def wallcheck(x,y):
 
 #The ball starts moving
 
+def brick_check(xball,yball):
+    for k in bricks:
+        (xbrick,ybrick) = brick.pos()
+        if brickleft < xbrick < brickright and brickbottom < ybrick < bricktop:
+            yinc = -3
+
+
+
 def ballstart():
     while True:
         (x,y) = ball.pos()
@@ -114,8 +127,6 @@ def ballstart():
         paddlecheck(x,y,xpad,ypad)
         ball.goto(x+xinc,y+yinc)
         screen.update()
-
-
 
 
 
