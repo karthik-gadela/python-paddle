@@ -114,8 +114,11 @@ def wallcheck(x,y):
 def brick_check(xball,yball):
     for k in bricks:
         (xbrick,ybrick) = brick.pos()
-        if brickleft < xbrick < brickright and brickbottom < ybrick < bricktop:
-            yinc = -3
+        if xbrick + 40 < xball < xbrick - 40 and ybrick + 10 < yball < ybrick - 10:
+           if xinc > 0 and yinc > 0 and ybrick + 10 < yball < ybrick - 10: #coming from left bottom
+                yinc = -1*yinc
+
+
 
 
 
