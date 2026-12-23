@@ -14,10 +14,10 @@ brickleft= -340
 bricktop= 310
 brickbottom= 290
 
+bricks = []
 def displaybricks():
     x = -300
     y = 300
-    bricks = []
     for j in range (4):
         for i in range(7):
             brick = turtle.Turtle()
@@ -112,51 +112,49 @@ def wallcheck(x,y):
 #The ball starts moving
 
 def brick_check(xball,yball):
-    for k in bricks:
+    global xinc, yinc
+    global bricks
+    for brick in bricks:
         (xbrick,ybrick) = brick.pos()
         # is the ball hitting the paddle.
-        if (xpad - 60 < xball < xpad + 60 and ypad - 10 < yball < ypad + 10):
+        if (xbrick - 60 < xball < xbrick + 60 and ybrick - 10 < yball < ybrick + 10):
             # check the ball direction
             # going up, going right
             if xinc > 0 and yinc > 0:
                 # where is it hitting the brick
                 # hitting bottom of brick
-                if (xpad - 60 < xball < xpad + 60):
+                if (xbrick - 60 < xball < xbrick + 60):
                     yinc = -1 * yinc
                 # hitting left of brick
-                elif (ypad - 10 < yball < ypad + 10):
+                elif (ybrick - 10 < yball < ybrick + 10):
                     xinc = -1 * xinc
             # going up, going left
             elif xinc < 0 and yinc > 0:
                 # where is it hitting the brick
                 # hitting bottom of brick
-                if (xpad - 60 < xball < xpad + 60):
+                if (xbrick - 60 < xball < xbrick + 60):
                     yinc = -1 * yinc
                 # hitting right of brick
-                elif (ypad - 10 < yball < ypad + 10):
+                elif (ybrick - 10 < yball < ybrick + 10):
                     xinc = -1 * xinc
-
             # going down, going right
             elif xinc > 0 and yinc < 0:
                 # where is it hitting the brick
                 # hitting bottom of brick
-                if (xpad - 60 < xball < xpad + 60):
+                if (xbrick - 60 < xball < xbrick + 60):
                     yinc = -1 * yinc
-                    # hitting left of brick
-                elif (ypad - 10 < yball < ypad + 10):
+                # hitting left of brick
+                elif (ybrick - 10 < yball < ybrick + 10):
                     xinc = -1 * xinc
-
             # going down, going left
             elif xinc < 0 and yinc < 0:
                 # where is it hitting the brick
                 # hitting top of brick
-                if (xpad - 60 < xball < xpad + 60):
+                if (xbrick - 60 < xball < xbrick + 60):
                     yinc = -1 * yinc
-                    # hitting right of brick
-                elif (ypad - 10 < yball < ypad + 10):
+                # hitting right of brick
+                elif (ybrick - 10 < yball < ybrick + 10):
                     xinc = -1 * xinc
-
-
 
 def ballstart():
     while True:
@@ -167,8 +165,6 @@ def ballstart():
         paddlecheck(x,y,xpad,ypad)
         ball.goto(x+xinc,y+yinc)
         screen.update()
-
-
 
 screen.onkeypress(right,"Right")
 screen.onkeypress(left,"Left")
