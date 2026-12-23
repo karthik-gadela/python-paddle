@@ -114,32 +114,46 @@ def wallcheck(x,y):
 def brick_check(xball,yball):
     for k in bricks:
         (xbrick,ybrick) = brick.pos()
-        if (xpad - 60 < xball < xpad + 60 and
-                ypad - 10 < yball < ypad + 10):  # is the ball hitting the paddle.
+        # is the ball hitting the paddle.
+        if (xpad - 60 < xball < xpad + 60 and ypad - 10 < yball < ypad + 10):
             # check the ball direction
-            if xinc > 0 and yinc > 0:  # going up, going right
+            # going up, going right
+            if xinc > 0 and yinc > 0:
                 # where is it hitting the brick
-                if (xpad - 60 < xball < xpad + 60):  # hitting bottom of brick
+                # hitting bottom of brick
+                if (xpad - 60 < xball < xpad + 60):
                     yinc = -1 * yinc
-                elif (ypad - 10 < yball < ypad + 10):  # hitting left of brick
+                # hitting left of brick
+                elif (ypad - 10 < yball < ypad + 10):
                     xinc = -1 * xinc
-            elif xinc < 0 and yinc > 0:  # going up, going left
+            # going up, going left
+            elif xinc < 0 and yinc > 0:
                 # where is it hitting the brick
-                if (xpad - 60 < xball < xpad + 60):  # hitting bottom of brick
+                # hitting bottom of brick
+                if (xpad - 60 < xball < xpad + 60):
                     yinc = -1 * yinc
-                elif (ypad - 10 < yball < ypad + 10):  # hitting left of brick
+                # hitting right of brick
+                elif (ypad - 10 < yball < ypad + 10):
                     xinc = -1 * xinc
-            elif xinc > 0 and yinc < 0:  # going down, going right
+
+            # going down, going right
+            elif xinc > 0 and yinc < 0:
                 # where is it hitting the brick
-                if (xpad - 60 < xball < xpad + 60):  # hitting bottom of brick
+                # hitting bottom of brick
+                if (xpad - 60 < xball < xpad + 60):
                     yinc = -1 * yinc
-                elif (ypad - 10 < yball < ypad + 10):  # hitting left of brick
+                    # hitting left of brick
+                elif (ypad - 10 < yball < ypad + 10):
                     xinc = -1 * xinc
-            elif xinc < 0 and yinc < 0:  # going down, going left
+
+            # going down, going left
+            elif xinc < 0 and yinc < 0:
                 # where is it hitting the brick
-                if (xpad - 60 < xball < xpad + 60):  # hitting bottom of brick
+                # hitting top of brick
+                if (xpad - 60 < xball < xpad + 60):
                     yinc = -1 * yinc
-                elif (ypad - 10 < yball < ypad + 10):  # hitting left of brick
+                    # hitting right of brick
+                elif (ypad - 10 < yball < ypad + 10):
                     xinc = -1 * xinc
 
 
@@ -149,6 +163,7 @@ def ballstart():
         (x,y) = ball.pos()
         (xpad,ypad) = paddle.pos()
         wallcheck(x,y)
+        brick_check(x,y)
         paddlecheck(x,y,xpad,ypad)
         ball.goto(x+xinc,y+yinc)
         screen.update()
