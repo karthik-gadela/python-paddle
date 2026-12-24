@@ -1,6 +1,6 @@
 import turtle
 import time
-
+import randoms
 
 xinc = 3
 yinc = 3
@@ -69,19 +69,22 @@ def paddlecheck(xball,yball, xpad, ypad):
     global xinc, yinc
     if xpad - 60 < xball < xpad + 60 and ypad - 10 < yball < ypad + 10:
         yinc = 3
-
+        ball.setheading(random.randint(10,90))
 
 #The ball changes direction when touching wall
 def wallcheck(x,y):
     global xinc, yinc
     if x >= RIGHTWALL:
         xinc = -3
+        ball.setheading(random.randint(10, 90))
 
     if x <= LEFTWALL:
         xinc = 3
+        ball.setheading(random.randint(10, 90))
 
     if y >= TOPWALL:
         yinc = -3
+        ball.setheading(random.randint(10, 90))
 
     if y <= BOTTOMWALL:
         turtle.color("orange")
@@ -92,6 +95,7 @@ def wallcheck(x,y):
     if x >= RIGHTWALL and y >= TOPWALL:
         xinc = -3
         yinc = -3
+        ball.setheading(random.randint(10, 90))
 
     if x >= RIGHTWALL and y <= BOTTOMWALL:
         turtle.color("orange")
@@ -102,6 +106,7 @@ def wallcheck(x,y):
     if x <= LEFTWALL and y >= TOPWALL:
         xinc = 3
         yinc = -3
+        ball.setheading(random.randint(10, 90))
 
     if x <= LEFTWALL and y <= BOTTOMWALL:
         turtle.color("orange")
@@ -118,6 +123,8 @@ def brick_check(xball,yball):
         (xbrick,ybrick) = brick.pos()
         # is the ball hitting the paddle.
         if (xbrick - 60 < xball < xbrick + 60 and ybrick - 10 < yball < ybrick + 10):
+            brick.ht()
+            bricks.remove(brick)
             # check the ball direction
             # going up, going right
             if xinc > 0 and yinc > 0:
