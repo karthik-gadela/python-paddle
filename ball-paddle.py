@@ -1,6 +1,6 @@
 import turtle
 import time
-import randoms
+import random
 
 xinc = 3
 yinc = 3
